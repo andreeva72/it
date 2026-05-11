@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Расписание Хогвартса</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">Хогвартс</a>
+            <ul class="nav-menu">
+                <li><a href="/">Главная</a></li>
+                <li><a href="/lessons">Предметы</a></li>
+                <li><a href="/schedule">Расписание</a></li>
+                <li><a href="/login">Вход</a></li>
+                <li><a href="/register">Регистрация</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Расписание занятий Хогвартса</h1>
+        
+        <div class="filter-section">
+            <label>Фильтр по дате: </label>
+            <input type="date" id="dateFilter">
+            <button onclick="filterSchedule()" class="btn">Показать</button>
+            <button onclick="loadSchedule()" class="btn">Все расписание</button>
+        </div>
+        
+        <div id="scheduleList" class="loading">Загрузка расписания...</div>
+    </div>
+
+    <footer class="footer">
+        <p>Хогвартс - Школа Чародейства и Волшебства</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

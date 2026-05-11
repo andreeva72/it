@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Доска задач - Хогвартс</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">Хогвартс</a>
+            <ul class="nav-menu">
+                <li><a href="/">Главная</a></li>
+                <li><a href="/lessons">Предметы</a></li>
+                <li><a href="/schedule">Расписание</a></li>
+                <li><a href="/tasks">Задачи</a></li>
+                <li><a href="/login">Вход</a></li>
+                <li><a href="/register">Регистрация</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Мои задачи</h1>
+        
+        <div class="card">
+            <p>Планируйте свои дела. Перетаскивайте карточки между колонками.</p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number" id="totalTasks">0</div>
+                <div>Всего задач</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" id="completedTasks">0</div>
+                <div>Выполнено</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" id="inProgressTasks">0</div>
+                <div>В процессе</div>
+            </div>
+        </div>
+        
+        <div class="add-form">
+            <h3>Новая задача</h3>
+            <input type="text" id="taskTitle" placeholder="Название задачи">
+            <input type="text" id="taskDesc" placeholder="Описание">
+            <input type="date" id="taskDate">
+            <button onclick="addTask()" class="btn">Добавить</button>
+        </div>
+        
+        <div class="filters">
+            <input type="text" id="searchInput" placeholder="Поиск задач" onkeyup="filterTasks()">
+            <select id="statusFilter" onchange="filterTasks()">
+                <option value="all">Все статусы</option>
+                <option value="todo">Нужно сделать</option>
+                <option value="inprogress">В процессе</option>
+                <option value="review">На проверке</option>
+                <option value="done">Готово</option>
+            </select>
+            <button onclick="clearFilters()" class="btn">Сбросить</button>
+        </div>
+        
+        <div class="board">
+            <div class="column" data-status="todo" ondrop="drop(event)" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+                <h3>Нужно сделать <span class="count" id="count-todo">0</span></h3>
+                <div class="task-list" id="todo-list"></div>
+            </div>
+            
+            <div class="column" data-status="inprogress" ondrop="drop(event)" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+                <h3>В процессе <span class="count" id="count-inprogress">0</span></h3>
+                <div class="task-list" id="inprogress-list"></div>
+            </div>
+            
+            <div class="column" data-status="review" ondrop="drop(event)" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+                <h3>На проверке <span class="count" id="count-review">0</span></h3>
+                <div class="task-list" id="review-list"></div>
+            </div>
+            
+            <div class="column" data-status="done" ondrop="drop(event)" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+                <h3>Готово <span class="count" id="count-done">0</span></h3>
+                <div class="task-list" id="done-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <footer class="footer">
+        <p>Хогвартс - Школа Чародейства и Волшебства</p>
+    </footer>
+
+    <script src="tasks.js"></script>
+</body>
+</html>
